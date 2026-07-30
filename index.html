@@ -13,14 +13,11 @@
   :root{
     --paper:#F3F4F1; --card:#FFFFFF; --ink:#1C2B33; --ink-soft:#5C6B72;
     --line:#DFE3DD; --jade:#0E7A63; --jade-soft:#E3F0EC;
-    --hanko:#C2402F; --hanko-soft:#F8E9E6; --radius:14px;
-    --sab:env(safe-area-inset-bottom);
+    --hanko:#C2402F; --hanko-soft:#F8E9E6; --amber:#B7791F; --amber-soft:#FBF0DC;
+    --radius:14px; --sab:env(safe-area-inset-bottom);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans Thai','Noto Sans JP',sans-serif;
-    background:var(--paper); color:var(--ink); min-height:100vh; padding-bottom:calc(90px + var(--sab));
-  }
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans Thai','Noto Sans JP',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;padding-bottom:calc(90px + var(--sab))}
   header{padding:calc(14px + env(safe-area-inset-top)) 18px 12px;display:flex;align-items:center;gap:12px}
   .logo{width:40px;height:40px;border-radius:10px;background:var(--hanko);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;transform:rotate(-4deg);box-shadow:0 2px 0 rgba(0,0,0,.12)}
   header h1{font-size:18px;font-weight:800}
@@ -50,28 +47,34 @@
   .langs label{display:flex;align-items:center;gap:6px}
   .prog{height:6px;border-radius:99px;background:var(--jade-soft);overflow:hidden;margin-top:10px;display:none}
   .prog > div{height:100%;width:0%;background:var(--jade);transition:width .25s}
-  /* ---------- camera overlay ---------- */
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--ink-soft);margin:6px 0 2px}
+  .legend b{font-weight:700}
+  /* camera */
   #cam{position:fixed;inset:0;z-index:100;background:#000;display:none;flex-direction:column}
   #cam.open{display:flex}
   #cam-view{position:relative;flex:1;overflow:hidden}
   #video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   #guide{position:absolute;border:3px solid #E5484D;border-radius:14px;box-shadow:0 0 0 2000px rgba(0,0,0,.45);transition:border-color .2s}
   #guide.ok{border-color:#30C48D}
-  #guide .corner{position:absolute;width:26px;height:26px;border:4px solid inherit}
   #guide-ring{position:absolute;left:50%;top:-46px;transform:translateX(-50%);width:34px;height:34px;display:none}
   #guide-ring circle{fill:none;stroke:#30C48D;stroke-width:4;stroke-linecap:round;stroke-dasharray:88;stroke-dashoffset:88;transform:rotate(-90deg);transform-origin:center}
   #cam-msg{position:absolute;left:0;right:0;text-align:center;color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7);padding:0 20px}
+  #rotate-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#FFD666;font-size:12.5px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.8);display:none}
   #cam-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 26px calc(18px + var(--sab));background:#000}
   #btn-shut{width:66px;height:66px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.25);cursor:pointer}
   #btn-shut:active{background:#fff}
   .cam-side{border:none;background:none;color:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;width:70px}
-  /* ---------- lines ---------- */
+  /* lines */
   .line-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}
   .line-row:last-child{border-bottom:none}
   .line-text{flex:1;font-size:13.5px;line-height:1.45;word-break:break-word;min-width:0}
   .line-text.dim{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(92,107,114,.4)}
+  .line-text.lowconf{color:var(--amber)}
+  .line-text.lowconf::after{content:' ⚠';font-size:11px}
   select{font-family:inherit;font-size:12.5px;font-weight:600;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);max-width:132px}
   select.picked{border-color:var(--jade);background:var(--jade-soft);color:var(--jade)}
+  select.auto-sure{border-color:var(--jade);background:var(--jade-soft);color:var(--jade);box-shadow:0 0 0 2px rgba(14,122,99,.18)}
+  select.auto-guess{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
   .swap{border:none;background:transparent;color:var(--ink-soft);font-size:15px;cursor:pointer;padding:4px;flex-shrink:0}
   input[type=text],input[type=email]{width:100%;font-family:inherit;font-size:14px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
   input:focus,select:focus,.btn:focus-visible,.tab:focus-visible{outline:2px solid var(--jade);outline-offset:1px}
@@ -100,7 +103,7 @@
 
 <header>
   <div class="logo">名</div>
-  <div><h1>NameCard Keeper</h1><p>สแกนนามบัตร ไทย · English · 日本語 — ทำงานในเครื่อง ฟรี</p></div>
+  <div><h1>NameCard Keeper</h1><p>สแกนนามบัตร ไทย · English · 日本語 — จำแนกอัตโนมัติ</p></div>
 </header>
 
 <main>
@@ -109,44 +112,51 @@
 
     <div class="card">
       <div class="sec-label">1 · ถ่ายรูปนามบัตร</div>
-      <div class="shot" id="shot"><span id="shot-hint">ยังไม่มีรูป — กดเปิดกล้องด้านล่าง</span><img id="shot-img" alt="" hidden></div>
-      <div class="row">
-        <button class="btn btn-jade" id="btn-cam">📷 เปิดกล้อง (มีกรอบนำ + ถ่ายอัตโนมัติ)</button>
-      </div>
+      <div class="shot" id="shot"><span id="shot-hint">ยังไม่มีรูป — กดเปิดกล้อง แนะนำถือเครื่องแนวนอน</span><img id="shot-img" alt="" hidden></div>
+      <div class="row"><button class="btn btn-jade" id="btn-cam">📷 เปิดกล้อง (เขียวแล้วถ่ายรัวอัตโนมัติ)</button></div>
       <div class="row">
         <button class="btn btn-ghost" id="btn-file">เลือกรูปจากเครื่อง</button>
         <button class="btn btn-ghost" id="btn-clear" disabled>ล้าง</button>
       </div>
       <input type="file" id="file-input" accept="image/*" hidden>
-
-      <div class="field-lb">ภาษาบนบัตร (เลือกให้ตรง OCR จะแม่นขึ้นและเร็วขึ้น)</div>
+      <div class="field-lb">ภาษาบนบัตร</div>
       <div class="langs">
         <label><input type="checkbox" id="lg-tha" checked> ไทย</label>
         <label><input type="checkbox" id="lg-eng" checked> English</label>
         <label><input type="checkbox" id="lg-jpn"> 日本語</label>
       </div>
-
       <div class="row"><button class="btn btn-jade" id="btn-ocr" disabled>อ่านข้อมูลจากบัตร (OCR)</button></div>
       <div class="prog" id="prog"><div id="prog-bar"></div></div>
       <div class="status" id="status"><div class="spinner" id="spin"></div><span id="status-text"></span></div>
-      <p class="note">OCR ทำงานในเครื่องของคุณทั้งหมด ครั้งแรกจะดาวน์โหลดชุดภาษา (ไม่กี่ MB) หลังจากนั้นจะถูกแคชไว้ ใช้ได้เร็วขึ้น</p>
     </div>
 
     <div class="card" id="assign-card" style="display:none">
-      <div class="sec-label">2 · จำแนกข้อมูล</div>
-      <div class="field-lb" style="margin-top:0">อีเมล (ระบบอ่านให้อัตโนมัติ)</div>
+      <div class="sec-label">2 · ตรวจการจำแนก</div>
+      <div class="legend">
+        <span>🟢 <b>ระบบใส่ให้แล้ว</b> (มั่นใจสูง)</span>
+        <span>🟡 <b>ระบบเดา</b> — ช่วยตรวจ</span>
+        <span style="color:var(--amber)">⚠ OCR ไม่ชัด แตะเพื่อแก้คำ</span>
+      </div>
+
+      <div class="field-lb">อีเมล (อัตโนมัติ)</div>
       <div id="email-chip"></div>
       <input type="email" id="f-email" placeholder="ไม่พบอีเมลบนบัตร — พิมพ์เองได้">
-      <div class="field-lb">ข้อความบนบัตร — เลือกว่าบรรทัดไหนคืออะไร (แตะข้อความเพื่อแก้คำที่ OCR อ่านเพี้ยน)</div>
+
+      <div class="field-lb">ข้อความบนบัตร</div>
       <div id="text-lines"></div>
-      <div class="field-lb">ตัวเลข / เบอร์โทร — เก็บเฉพาะที่เลือก (แฟกซ์ · เลขภาษี ปล่อยเป็น "ไม่ใช้")</div>
+
+      <div class="field-lb">ตัวเลข / เบอร์โทร (Fax · Tax ID ถูกตัดเป็น "ไม่ใช้" ให้แล้ว)</div>
       <div id="num-lines"></div>
-      <p class="note">ปุ่ม ⇄ ใช้ย้ายบรรทัดข้ามกลุ่ม กรณีระบบแยกกลุ่มข้อความ/ตัวเลขผิด</p>
+
+      <div class="row"><button class="btn btn-ghost" id="btn-side2">➕ สแกนอีกด้านของบัตร (รวมเป็นใบเดียวกัน)</button></div>
+      <p class="note">แตะข้อความเพื่อแก้คำที่ OCR อ่านเพี้ยน · ปุ่ม ⇄ ย้ายบรรทัดข้ามกลุ่ม</p>
     </div>
 
     <div class="card" id="save-card" style="display:none">
       <div class="sec-label">3 · ตรวจสอบและบันทึก</div>
       <div class="preview" id="preview"></div>
+      <div class="field-lb">หมายเหตุ (เช่น พบที่งานไหน สนใจสินค้าอะไร)</div>
+      <input type="text" id="f-note" placeholder="ไม่บังคับ">
       <div style="margin-top:14px"><button class="btn btn-hanko" id="btn-save">บันทึกลงฐานข้อมูล</button></div>
     </div>
   </section>
@@ -167,7 +177,7 @@
         <button class="btn btn-jade" id="btn-api-save">เชื่อมต่อ</button>
         <button class="btn btn-ghost" id="btn-sync">🔄 ดึงข้อมูลล่าสุด</button>
       </div>
-      <p class="note" id="api-note">ยังไม่เชื่อมต่อ — ข้อมูลเก็บในเครื่องเท่านั้น (ดูวิธีตั้งค่าในคู่มือ)</p>
+      <p class="note" id="api-note">ยังไม่เชื่อมต่อ — ข้อมูลเก็บในเครื่องเท่านั้น</p>
     </div>
     <div id="list"></div>
   </section>
@@ -178,14 +188,13 @@
   <button class="tab" id="tab-list">🗂 รายการ <span class="n" id="count">0</span></button>
 </nav>
 
-<!-- ============ CAMERA OVERLAY ============ -->
+<!-- ============ CAMERA ============ -->
 <div id="cam">
   <div id="cam-view">
     <video id="video" playsinline muted autoplay></video>
-    <div id="guide">
-      <svg id="guide-ring" viewBox="0 0 34 34"><circle id="ring-c" cx="17" cy="17" r="14"/></svg>
-    </div>
-    <div id="cam-msg" style="top:calc(10% + env(safe-area-inset-top))">จัดนามบัตรให้พอดีกรอบ</div>
+    <div id="guide"><svg id="guide-ring" viewBox="0 0 34 34"><circle id="ring-c" cx="17" cy="17" r="14"/></svg></div>
+    <div id="cam-msg" style="top:calc(8% + env(safe-area-inset-top))">จัดนามบัตรให้พอดีกรอบ</div>
+    <div id="rotate-hint">💡 หมุนเครื่องเป็นแนวนอน — ภาพคมขึ้น ~2 เท่า</div>
   </div>
   <div id="cam-bar">
     <button class="cam-side" id="btn-cam-close">ปิด</button>
@@ -197,15 +206,15 @@
 <script>
 /* ================= state ================= */
 const STORE_KEY='namecard-keeper-cards';
-let cards=[], memoryOnly=false, imgDataUrl=null, lines=[], autoEmail='';
-const TEXT_ROLES=[['','— ไม่ใช้ —'],['name','ชื่อ-นามสกุล'],['position','ตำแหน่ง'],['company','บริษัท'],['address','ที่อยู่']];
+let cards=[], memoryOnly=false, imgDataUrl=null, lines=[], autoEmail='', appendMode=false;
+const TEXT_ROLES=[['','— ไม่ใช้ —'],['name','ชื่อ-นามสกุล'],['position','ตำแหน่ง'],['company','บริษัท'],['address','ที่อยู่'],['website','เว็บไซต์']];
 const NUM_ROLES=[['','— ไม่ใช้ —'],['personalPhone','เบอร์ส่วนตัว'],['companyPhone','เบอร์บริษัท']];
 const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-/* ================= storage: local cache + cloud (Google Sheets) ================= */
+/* ================= storage: local + cloud ================= */
 let apiUrl='';
 try{ apiUrl=localStorage.getItem('nk-api-url')||''; }catch(e){}
-
 function loadCards(){
   try{ cards=JSON.parse(localStorage.getItem(STORE_KEY)||'[]'); }
   catch(e){ cards=[]; memoryOnly=true; warnStorage(); }
@@ -218,8 +227,6 @@ function persist(){
   catch(e){ memoryOnly=true; warnStorage(); }
 }
 function warnStorage(){ $('storage-note').textContent='⚠ เบราว์เซอร์นี้บล็อกการบันทึกถาวร — ข้อมูลจะอยู่เฉพาะระหว่างเปิดหน้านี้ กรุณา Export เป็น Excel เก็บไว้'; }
-
-/* ---------- cloud ---------- */
 function setApiNote(msg, ok){
   const n=$('api-note'); n.textContent=msg;
   n.style.color = ok===true?'var(--jade)': ok===false?'var(--hanko)':'';
@@ -242,14 +249,12 @@ async function syncFromCloud(showBusy=true){
     cards=j.cards; persist(); renderList($('search').value||'');
     setApiNote('☁ เชื่อมต่อแล้ว · ข้อมูลออนไลน์ '+cards.length+' รายการ (อัปเดต '+new Date().toLocaleTimeString('th-TH')+')', true);
     $('storage-note').textContent='โหมดออนไลน์: ข้อมูลหลักอยู่ใน Google Sheets และแคชสำรองไว้ในเครื่อง';
-  }catch(err){
-    setApiNote('ดึงข้อมูลไม่สำเร็จ: '+err.message+' — ตรวจลิงก์/อินเทอร์เน็ต แล้วกด 🔄 อีกครั้ง', false);
-  }
+  }catch(err){ setApiNote('ดึงข้อมูลไม่สำเร็จ: '+err.message+' — ตรวจลิงก์/อินเทอร์เน็ต แล้วกด 🔄 อีกครั้ง', false); }
 }
 $('btn-api-save').addEventListener('click', async ()=>{
   const v=$('api-url').value.trim();
   if(!v.startsWith('https://script.google.com/')){
-    setApiNote('ลิงก์ไม่ถูกต้อง — ต้องเป็นลิงก์ Web App ที่ขึ้นต้นด้วย https://script.google.com/…', false); return;
+    setApiNote('ลิงก์ไม่ถูกต้อง — ต้องขึ้นต้นด้วย https://script.google.com/…', false); return;
   }
   apiUrl=v;
   try{ localStorage.setItem('nk-api-url', apiUrl); }catch(e){}
@@ -257,23 +262,24 @@ $('btn-api-save').addEventListener('click', async ()=>{
 });
 $('btn-sync').addEventListener('click', ()=>syncFromCloud());
 
-/* ================= camera + guide + auto capture ================= */
+/* ================= camera: guide + steady 0.5s + burst ================= */
 let stream=null, loopTimer=null, prevFrame=null, steady=0, capturing=false;
-const AUTO_NEED=8;            // ~1 วินาที (ตรวจทุก 120ms)
+const AUTO_NEED=4; // ~0.5 วินาที (ตรวจทุก 120ms)
 const video=$('video'), guide=$('guide');
 
-$('btn-cam').addEventListener('click', openCamera);
+$('btn-cam').addEventListener('click', ()=>{ appendMode=false; openCamera(); });
+$('btn-side2').addEventListener('click', ()=>{ appendMode=true; openCamera(); });
 $('btn-cam-close').addEventListener('click', closeCamera);
 $('btn-shut').addEventListener('click', ()=>capture());
 $('btn-torch').addEventListener('click', toggleTorch);
 
 async function openCamera(){
   try{
-    stream = await navigator.mediaDevices.getUserMedia({
+    stream=await navigator.mediaDevices.getUserMedia({
       video:{ facingMode:'environment', width:{ideal:1920}, height:{ideal:1080} }, audio:false
     });
   }catch(e){
-    setStatus('เปิดกล้องไม่ได้ — กรุณาอนุญาตสิทธิ์กล้อง หรือใช้ปุ่ม "เลือกรูปจากเครื่อง" แทน (หมายเหตุ: กล้องใช้ได้เฉพาะหน้าเว็บ https)', false, true);
+    setStatus('เปิดกล้องไม่ได้ — อนุญาตสิทธิ์กล้อง หรือใช้ "เลือกรูปจากเครื่อง" (กล้องใช้ได้เฉพาะหน้าเว็บ https)', false, true);
     return;
   }
   video.srcObject=stream;
@@ -292,10 +298,14 @@ function closeCamera(){
 }
 function layoutGuide(){
   const cv=$('cam-view'), cw=cv.clientWidth, ch=cv.clientHeight;
-  const gw=Math.min(cw*0.88, 520), gh=gw*55/91;
+  const portrait = cw < ch;
+  $('rotate-hint').style.display = portrait ? 'block':'none';
+  // แนวนอน: กรอบใหญ่เต็มเซนเซอร์ / แนวตั้ง: จำกัดตามความกว้าง
+  let gw = portrait ? cw*0.88 : Math.min(cw*0.78, (ch*0.62)*91/55);
+  const gh = gw*55/91;
   guide.style.width=gw+'px'; guide.style.height=gh+'px';
   guide.style.left=((cw-gw)/2)+'px';
-  guide.style.top=(Math.max(60,(ch-gh)/2 - ch*0.06))+'px';
+  guide.style.top=(Math.max(56,(ch-gh)/2 - ch*0.04))+'px';
 }
 function guideRectInVideo(){
   const cv=$('cam-view'), cw=cv.clientWidth, ch=cv.clientHeight;
@@ -311,7 +321,6 @@ const ac=document.createElement('canvas');
 function analyze(){
   if(capturing) return;
   const g=guideRectInVideo(); if(!g) return;
-  // crop = guide + 22% margin, ย่อเหลือกว้าง 200px
   const mx=g.w*0.22, my=g.h*0.22;
   const sx=Math.max(0,g.x-mx), sy=Math.max(0,g.y-my);
   const sw=Math.min(video.videoWidth-sx, g.w+2*mx), sh=Math.min(video.videoHeight-sy, g.h+2*my);
@@ -319,46 +328,25 @@ function analyze(){
   ac.width=W; ac.height=H;
   const ctx=ac.getContext('2d',{willReadFrequently:true});
   ctx.drawImage(video, sx,sy,sw,sh, 0,0,W,H);
-  let d;
-  try{ d=ctx.getImageData(0,0,W,H).data; }catch(e){ return; }
+  let d; try{ d=ctx.getImageData(0,0,W,H).data; }catch(e){ return; }
   const gray=new Float32Array(W*H);
   for(let i=0,p=0;i<gray.length;i++,p+=4) gray[i]=d[p]*.3+d[p+1]*.59+d[p+2]*.11;
-
-  // ตำแหน่งขอบการ์ดในภาพย่อ
-  const ex0=Math.round(W*mx/sw*1)|0;
   const bx1=Math.round((g.x-sx)/sw*W), bx2=Math.round((g.x-sx+g.w)/sw*W);
   const by1=Math.round((g.y-sy)/sh*H), by2=Math.round((g.y-sy+g.h)/sh*H);
-
-  // 1) edge score: ค่าเฉลี่ย gradient ในแถบรอบเส้นกรอบ (±5px)
-  function bandEdgeV(x){ // แนวตั้งที่คอลัมน์ x
-    let s=0,n=0;
-    for(let y=by1+4;y<by2-4;y+=2){
-      for(let xx=Math.max(1,x-5);xx<=Math.min(W-2,x+5);xx++){
-        s+=Math.abs(gray[y*W+xx+1]-gray[y*W+xx-1]); n++;
-      }
-    } return n?s/n:0;
-  }
-  function bandEdgeH(y){
-    let s=0,n=0;
-    for(let x=bx1+4;x<bx2-4;x+=2){
-      for(let yy=Math.max(1,y-5);yy<=Math.min(H-2,y+5);yy++){
-        s+=Math.abs(gray[(yy+1)*W+x]-gray[(yy-1)*W+x]); n++;
-      }
-    } return n?s/n:0;
-  }
+  function bandEdgeV(x){ let s=0,n=0;
+    for(let y=by1+4;y<by2-4;y+=2) for(let xx=Math.max(1,x-5);xx<=Math.min(W-2,x+5);xx++){ s+=Math.abs(gray[y*W+xx+1]-gray[y*W+xx-1]); n++; }
+    return n?s/n:0; }
+  function bandEdgeH(y){ let s=0,n=0;
+    for(let x=bx1+4;x<bx2-4;x+=2) for(let yy=Math.max(1,y-5);yy<=Math.min(H-2,y+5);yy++){ s+=Math.abs(gray[(yy+1)*W+x]-gray[(yy-1)*W+x]); n++; }
+    return n?s/n:0; }
   const edges=[bandEdgeV(bx1),bandEdgeV(bx2),bandEdgeH(by1),bandEdgeH(by2)];
   const strongEdges=edges.filter(e=>e>7).length;
-
-  // 2) sharpness ภายในกรอบ (มีตัวหนังสือ/โฟกัสได้)
   let sharp=0,sn=0;
   for(let y=by1+6;y<by2-6;y+=3)for(let x=bx1+6;x<bx2-6;x+=3){
     sharp+=Math.abs(gray[y*W+x+1]-gray[y*W+x-1])+Math.abs(gray[(y+1)*W+x]-gray[(y-1)*W+x]); sn++;
   }
   sharp=sn?sharp/sn:0;
-
   const aligned = strongEdges>=3 && sharp>4;
-
-  // 3) ความนิ่ง: เทียบเฟรมก่อนหน้า
   let motion=999;
   if(prevFrame && prevFrame.length===gray.length){
     let m=0,c=0;
@@ -366,18 +354,17 @@ function analyze(){
     motion=m/c;
   }
   prevFrame=gray;
-
   const msg=$('cam-msg');
   if(aligned){
     guide.classList.add('ok');
-    if(motion<3.2){ steady++; } else { steady=0; }
+    if(motion<4.5){ steady++; } else { steady=Math.max(0,steady-1); }
     if(steady>0){
-      msg.textContent='เข้าระยะแล้ว ✓ ถือนิ่งค้างไว้…';
+      msg.textContent='เข้าระยะ ✓ นิ่งอีกนิดเดียว…';
       $('guide-ring').style.display='block';
       $('ring-c').style.strokeDashoffset = 88 - Math.min(88, 88*steady/AUTO_NEED);
       if(steady>=AUTO_NEED) capture();
     }else{
-      msg.textContent='เข้าระยะแล้ว ✓ อย่าขยับมือ';
+      msg.textContent='เข้าระยะแล้ว ✓';
       $('guide-ring').style.display='none';
     }
   }else{
@@ -387,38 +374,60 @@ function analyze(){
                       sharp<=4 ? 'ขยับเข้าใกล้อีกนิด / รอโฟกัส' : 'จัดขอบบัตรให้ตรงกรอบทั้งสี่ด้าน';
   }
 }
-function capture(){
+/* ถ่ายรัว 5 เฟรม เลือกเฟรมคมสุด ที่เหลือทิ้ง */
+async function capture(){
   if(capturing) return; capturing=true;
+  $('cam-msg').textContent='📸 กำลังถ่ายรัว… ถือค้างไว้';
   const g=guideRectInVideo(); if(!g){ capturing=false; return; }
-  const c=document.createElement('canvas');
-  const scale=Math.min(1, 1600/g.w);
-  c.width=Math.round(g.w*scale); c.height=Math.round(g.h*scale);
-  c.getContext('2d').drawImage(video, g.x,g.y,g.w,g.h, 0,0,c.width,c.height);
-  imgDataUrl=c.toDataURL('image/jpeg',0.92);
+  const scale=Math.min(1, 1800/g.w);
+  let best=null, bestScore=-1;
+  for(let i=0;i<5;i++){
+    const c=document.createElement('canvas');
+    c.width=Math.round(g.w*scale); c.height=Math.round(g.h*scale);
+    c.getContext('2d').drawImage(video, g.x,g.y,g.w,g.h, 0,0,c.width,c.height);
+    const s=frameSharpness(c);
+    if(s>bestScore){ bestScore=s; best=c; }
+    await sleep(90);
+  }
+  imgDataUrl=best.toDataURL('image/jpeg',0.92);
   if(navigator.vibrate) navigator.vibrate(60);
-  closeCamera();
-  showShot();
+  closeCamera(); showShot();
+  capturing=false;
+}
+function frameSharpness(c){
+  const W=240, H=Math.max(2,Math.round(c.height*W/c.width));
+  const s=document.createElement('canvas'); s.width=W; s.height=H;
+  const ctx=s.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(c,0,0,W,H);
+  const d=ctx.getImageData(0,0,W,H).data;
+  const g=i=>d[i]*.3+d[i+1]*.59+d[i+2]*.11;
+  let sum=0,n=0;
+  for(let y=1;y<H-1;y+=2)for(let x=1;x<W-1;x+=2){
+    const i=(y*W+x)*4;
+    sum+=Math.abs(g(i+4)-g(i-4))+Math.abs(g(i+W*4)-g(i-W*4)); n++;
+  }
+  return n?sum/n:0;
 }
 async function toggleTorch(){
   if(!stream) return;
   const track=stream.getVideoTracks()[0];
   try{
     const caps=track.getCapabilities?track.getCapabilities():{};
-    if(!caps.torch){ alert('อุปกรณ์นี้ไม่รองรับการเปิดไฟฉายจากเว็บ'); return; }
+    if(!caps.torch){ alert('อุปกรณ์นี้ไม่รองรับไฟฉายจากเว็บ'); return; }
     const cur=track.getSettings().torch||false;
     await track.applyConstraints({advanced:[{torch:!cur}]});
   }catch(e){}
 }
 
 /* ================= file fallback ================= */
-$('btn-file').addEventListener('click',()=>$('file-input').click());
+$('btn-file').addEventListener('click',()=>{ appendMode=false; $('file-input').click(); });
 $('file-input').addEventListener('change', e=>{
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader();
   r.onload=()=>{
     const img=new Image();
     img.onload=()=>{
-      const MAX=1600; let w=img.width,h=img.height;
+      const MAX=1800; let w=img.width,h=img.height;
       if(Math.max(w,h)>MAX){const s=MAX/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s);}
       const c=document.createElement('canvas');c.width=w;c.height=h;
       c.getContext('2d').drawImage(img,0,0,w,h);
@@ -435,19 +444,52 @@ function showShot(){
   $('shot-hint').style.display='none';
   $('btn-ocr').disabled=false; $('btn-clear').disabled=false;
   hideStatus();
+  if(appendMode) runOCR(); // สแกนด้านสอง: อ่านต่อทันที
 }
 $('btn-clear').addEventListener('click', resetScan);
 function resetScan(){
-  imgDataUrl=null; lines=[]; autoEmail='';
+  imgDataUrl=null; lines=[]; autoEmail=''; appendMode=false;
   $('shot-img').hidden=true; $('shot-img').src=''; $('shot-hint').style.display='';
   $('btn-ocr').disabled=true; $('btn-clear').disabled=true;
   $('assign-card').style.display='none'; $('save-card').style.display='none';
+  $('f-note').value='';
   $('prog').style.display='none'; hideStatus();
 }
 
-/* ================= OCR (Tesseract.js — ในเครื่อง ฟรี) ================= */
+/* ================= OCR: ปรับภาพ + อ่านพร้อมพิกัดคำ ================= */
 let worker=null, workerLangs='';
 $('btn-ocr').addEventListener('click', runOCR);
+
+function preprocess(dataUrl){ return new Promise(res=>{
+  const img=new Image();
+  img.onload=()=>{
+    const scale=Math.min(2, 2200/img.width);
+    const c=document.createElement('canvas');
+    c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+    const ctx=c.getContext('2d',{willReadFrequently:true});
+    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+    ctx.drawImage(img,0,0,c.width,c.height);
+    const im=ctx.getImageData(0,0,c.width,c.height), d=im.data;
+    const hist=new Array(256).fill(0);
+    for(let i=0;i<d.length;i+=4){
+      const g=Math.min(255,Math.round(d[i]*.3+d[i+1]*.59+d[i+2]*.11));
+      d[i]=g; hist[g]++;
+    }
+    const total=d.length/4; let acc=0,lo=0,hi=255;
+    for(let v=0;v<256;v++){ acc+=hist[v]; if(acc>=total*0.03){ lo=v; break; } }
+    acc=0;
+    for(let v=255;v>=0;v--){ acc+=hist[v]; if(acc>=total*0.03){ hi=v; break; } }
+    const range=Math.max(1,hi-lo);
+    for(let i=0;i<d.length;i+=4){
+      let g=(d[i]-lo)*255/range; g=g<0?0:g>255?255:g;
+      d[i]=d[i+1]=d[i+2]=g;
+    }
+    ctx.putImageData(im,0,0);
+    res(c);
+  };
+  img.src=dataUrl;
+});}
+
 async function runOCR(){
   if(!imgDataUrl) return;
   const langs=[ $('lg-tha').checked&&'tha', $('lg-eng').checked&&'eng', $('lg-jpn').checked&&'jpn' ].filter(Boolean);
@@ -455,8 +497,9 @@ async function runOCR(){
   const langStr=langs.join('+');
   $('btn-ocr').disabled=true;
   $('prog').style.display='block'; $('prog-bar').style.width='0%';
-  setStatus('กำลังอ่านข้อความบนบัตร…', true);
+  setStatus('กำลังปรับปรุงภาพ…', true);
   try{
+    const canvas=await preprocess(imgDataUrl);
     if(!worker || workerLangs!==langStr){
       if(worker){ await worker.terminate(); worker=null; }
       setStatus('กำลังเตรียมชุดภาษา ('+langStr+')…', true);
@@ -467,65 +510,215 @@ async function runOCR(){
       workerLangs=langStr;
     }
     setStatus('กำลังอ่านข้อความบนบัตร…', true);
-    const {data}=await worker.recognize(imgDataUrl);
-    const raw=(data.text||'').split(/\n+/).map(s=>s.trim()).filter(s=>s.length>1);
-    if(!raw.length) throw new Error('อ่านไม่พบข้อความ');
-    buildLines(raw);
+    const {data}=await worker.recognize(canvas, {}, {text:true, blocks:true, tsv:true});
+    const words=extractWords(data);
+    let items;
+    if(words.length){ items=groupWords(words, canvas.width); }
+    else{
+      items=(data.text||'').split(/\n+/).map(s=>s.trim()).filter(s=>s.length>1)
+        .map(t=>({text:t,h:1,conf:80}));
+    }
+    if(!items.length) throw new Error('อ่านไม่พบข้อความ');
+    buildItems(items, appendMode);
+    appendMode=false;
     hideStatus(); $('prog').style.display='none';
   }catch(err){
-    setStatus('OCR ไม่สำเร็จ: '+err.message+' — ลองถ่ายใหม่ให้ชัด/สว่างขึ้น หรือเช็คอินเทอร์เน็ต (ครั้งแรกต้องโหลดชุดภาษา)', false, true);
+    setStatus('OCR ไม่สำเร็จ: '+err.message+' — ลองถ่ายใหม่ให้ชัด/สว่างขึ้น หรือเช็คอินเทอร์เน็ต', false, true);
     $('prog').style.display='none';
   }
   $('btn-ocr').disabled=false;
 }
 
-/* ================= classification ================= */
+/* ดึงคำพร้อมพิกัด รองรับหลายรูปแบบผลลัพธ์ของ Tesseract.js */
+function extractWords(data){
+  const out=[];
+  const push=(t,x0,y0,x1,y1,conf)=>{
+    t=String(t||'').trim();
+    if(t && conf>15) out.push({t,x0,y0,x1,y1,yc:(y0+y1)/2,h:Math.max(1,y1-y0),conf});
+  };
+  if(Array.isArray(data.words) && data.words.length){
+    data.words.forEach(w=>push(w.text,w.bbox.x0,w.bbox.y0,w.bbox.x1,w.bbox.y1,w.confidence));
+    return out;
+  }
+  if(Array.isArray(data.blocks) && data.blocks.length){
+    data.blocks.forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(w=>
+      push(w.text,w.bbox.x0,w.bbox.y0,w.bbox.x1,w.bbox.y1,w.confidence)))));
+    if(out.length) return out;
+  }
+  if(typeof data.tsv==='string' && data.tsv){
+    data.tsv.split('\n').forEach(r=>{
+      const c=r.split('\t');
+      if(c.length>=12 && c[0]==='5'){
+        const l=+c[6], t=+c[7], w=+c[8], h=+c[9], cf=+c[10];
+        push(c.slice(11).join('\t'), l, t, l+w, t+h, cf);
+      }
+    });
+  }
+  return out;
+}
+const median=a=>{ const s=[...a].sort((x,y)=>x-y); return s[Math.floor(s.length/2)]||1; };
+
+/* จัดกลุ่มคำเป็นบรรทัดตามแกน y แล้วแยกคอลัมน์เมื่อช่องว่างแนวนอนกว้างผิดปกติ */
+function groupWords(words, imgW){
+  const medH=median(words.map(w=>w.h));
+  const ws=[...words].sort((a,b)=>a.yc-b.yc);
+  const rows=[];
+  ws.forEach(w=>{
+    const r=rows.find(r=>Math.abs(r.yc-w.yc)<medH*0.6);
+    if(r){ r.words.push(w); r.yc=r.words.reduce((s,x)=>s+x.yc,0)/r.words.length; }
+    else rows.push({yc:w.yc, words:[w]});
+  });
+  const items=[];
+  const mk=(seg,yc)=>({
+    text:seg.map(w=>w.t).join(' ').replace(/\s+/g,' ').trim(),
+    h:seg.reduce((s,w)=>s+w.h,0)/seg.length,
+    conf:seg.reduce((s,w)=>s+w.conf,0)/seg.length,
+    x0:seg[0].x0, yc
+  });
+  rows.forEach(r=>{
+    r.words.sort((a,b)=>a.x0-b.x0);
+    let seg=[r.words[0]];
+    for(let i=1;i<r.words.length;i++){
+      const gap=r.words[i].x0-r.words[i-1].x1;
+      if(gap>Math.max(medH*2.2, imgW*0.055)){ items.push(mk(seg,r.yc)); seg=[]; }
+      seg.push(r.words[i]);
+    }
+    items.push(mk(seg,r.yc));
+  });
+  return items.filter(i=>i.text.length>1).sort((a,b)=>(a.yc-b.yc)||(a.x0-b.x0));
+}
+
+/* ================= label stripping + auto classification ================= */
 const EMAIL_RE=/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/;
-const TEL_KW=/(tel|fax|mobile|phone|hotline|โทร|มือถือ|แฟกซ์|โทรสาร|電話|携帯|ファックス|(^|\s)[tmf]\s*[:.])/i;
-function isNumberLine(t){
-  if(EMAIL_RE.test(t)) return false;
+const URL_RE=/((https?:\/\/)|(www\.))[^\s,]+/i;
+const LABELS=[
+  [/^(tel|t|tel\.?\/fax|phone|telephone|โทร|โทรศัพท์|電話)$/i,'companyPhone'],
+  [/^(mobile|m|hp|cell(phone)?|มือถือ|携帯)$/i,'personalPhone'],
+  [/^(fax|f|แฟกซ์|โทรสาร|ファックス|fax\s*no\.?)$/i,'discard'],
+  [/^(tax\s*id\.?|tax|vat|เลขประจำตัวผู้เสียภาษี|เลขผู้เสียภาษี)$/i,'discard'],
+  [/^(e-?mail|email|mail|อีเมล|メール)$/i,'email'],
+  [/^(url|website|web|site|เว็บไซต์|เว็บ)$/i,'website'],
+];
+function stripLabel(text){
+  const m=text.match(/^\s*([A-Za-z\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FAF][A-Za-z\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FAF\s./\-]{0,20}?)\s*[:：]\s*(.*)$/);
+  if(!m) return {labelKey:null, value:text};
+  const lab=m[1].trim();
+  for(const [re,key] of LABELS){ if(re.test(lab)) return {labelKey:key, value:(m[2]||'').trim()}; }
+  return {labelKey:null, value:text};
+}
+function normPhone(t){
+  let d=String(t||'').replace(/[^\d]/g,'');
+  if(d.startsWith('66')) d='0'+d.slice(2);
+  if(d.startsWith('0066')) d='0'+d.slice(4);
+  return d;
+}
+function phoneKind(t){
+  let d=normPhone(t);
+  if(d.length<8) return null;
+  if(!d.startsWith('0')) d='0'+d;
+  if(/^0[689]/.test(d)) return 'personalPhone';
+  if(/^0[23457]/.test(d)) return 'companyPhone';
+  return null;
+}
+const TEL_KW=/(tel|fax|mobile|phone|hotline|โทร|มือถือ|แฟกซ์|โทรสาร|電話|携帯|ファックス)/i;
+function isNumberish(t){
+  if(EMAIL_RE.test(t)||URL_RE.test(t)) return false;
   const digits=(t.match(/\d/g)||[]).length;
   if(digits<7) return false;
   const letters=(t.match(/[A-Za-zก-๙ぁ-ゟ゠-ヿ一-龯]/g)||[]).length;
   return TEL_KW.test(t)||digits>letters;
 }
-function buildLines(raw){
-  lines=[]; autoEmail='';
-  raw.forEach(t=>{
-    const m=t.match(EMAIL_RE);
-    if(m&&!autoEmail){
-      autoEmail=m[0];
-      if(t.replace(m[0],'').replace(/[^A-Za-z0-9ก-๙一-龯]/g,'').length<3) return;
+function addressScore(t){
+  let s=0;
+  if(/\d{1,4}\/\d{1,4}/.test(t)) s++;
+  if(/\b\d{5}\b/.test(t)&&!/\d{6,}/.test(t)) s++;
+  if(/(moo|หมู่|soi|ซอย|road|rd\.?|street|st\.?|ถนน|ถ\.|estate|นิคม|industrial|zone|district|sub-?district|ตำบล|ต\.|แขวง|อำเภอ|อ\.|เขต|จังหวัด|จ\.|province|amphur|tambon|bangkok|กรุงเทพ|thailand|ประเทศไทย|県|市|区|町|丁目|番地)/i.test(t)) s+=2;
+  return s;
+}
+const POSITION_RE=/(manager|engineer|director|president|ceo|md|gm|supervisor|officer|executive|leader|specialist|staff|sales|marketing|purchasing|qc|qa|ผู้จัดการ|วิศวกร|หัวหน้า|ผู้อำนวยการ|กรรมการ|เจ้าหน้าที่|ฝ่ายขาย|部長|課長|係長|主任|担当|社長|取締役|マネージャー|エンジニア)/i;
+const COMPANY_RE=/(co\.?\s*,?\s*ltd|company|corporation|corp\.?|inc\.?|limited|บริษัท|จำกัด|หจก|ห้างหุ้นส่วน|株式会社|有限会社|\(thailand\))/i;
+
+/* สร้างรายการบรรทัด + จำแนกอัตโนมัติ 3 ระดับ */
+function buildItems(items, append){
+  if(!append){ lines=[]; autoEmail=''; }
+  items.forEach(it=>{
+    let t=it.text;
+    // 1) อีเมล — ใส่ให้เลย
+    const em=t.match(EMAIL_RE);
+    if(em){
+      if(!autoEmail) autoEmail=em[0];
+      const leftover=t.replace(em[0],'').replace(/^(e-?mail|email|อีเมล|メール)?\s*[:：]?\s*/i,'').trim();
+      if(leftover.replace(/[^A-Za-z0-9ก-๙一-龯]/g,'').length<3) return;
+      t=leftover;
     }
-    lines.push({text:t, group:isNumberLine(t)?'num':'text', role:''});
+    // 2) ตัดป้ายกำกับหน้า :
+    const {labelKey, value}=stripLabel(t);
+    if(labelKey && !value) return;
+    if(labelKey==='email'){ if(!autoEmail){ const m2=value.match(EMAIL_RE); if(m2) autoEmail=m2[0]; } return; }
+    let text=labelKey?value:t;
+    let group, role='', auto=null;
+    // 3) จำแนก
+    if(labelKey==='discard'){ group=isNumberish(text)?'num':'text'; role=''; auto='sure'; }
+    else if(labelKey==='companyPhone'||labelKey==='personalPhone'){ group='num'; role=labelKey; auto='sure'; }
+    else if(labelKey==='website'||URL_RE.test(text)){ group='text'; role='website'; auto='sure'; text=text.replace(/^(url|website|web|เว็บไซต์)\s*[:：]\s*/i,''); }
+    else if(isNumberish(text)){
+      group='num';
+      const k=phoneKind(text);
+      if(k){ role=k; auto='sure'; }
+      if(/(ext\.?|ต่อ|内線)/i.test(text)||/\d\s*-\s*\d{1,2}\s*$/.test(text)){ role='companyPhone'; auto=auto||'sure'; }
+      // เลข 13 หลักติดกัน = Tax ID → ไม่ใช้
+      if(/\d{13}/.test(text.replace(/[\s\-]/g,''))){ role=''; auto='sure'; }
+    }
+    else{
+      group='text';
+      const as=addressScore(text);
+      if(as>=2){ role='address'; auto='guess'; }
+      else if(COMPANY_RE.test(text)){ role='company'; auto='guess'; }
+      else if(POSITION_RE.test(text)){ role='position'; auto='guess'; }
+      else if(as===1){
+        // ติดกับบรรทัดที่อยู่ก่อนหน้า → น่าจะเป็นที่อยู่ต่อ
+        const last=lines[lines.length-1];
+        if(last&&last.role==='address'){ role='address'; auto='guess'; }
+      }
+    }
+    lines.push({text, group, role, auto, conf:it.conf==null?80:it.conf, h:it.h||1});
   });
+  // 4) เดา "ชื่อ" จากบรรทัดข้อความที่ตัวอักษรใหญ่สุดและยังว่าง
+  const cand=lines.filter(L=>L.group==='text'&&!L.role&&L.text.length>=3&&!/\d{3,}/.test(L.text));
+  if(cand.length){
+    const biggest=cand.reduce((a,b)=>b.h>a.h?b:a);
+    if(!lines.some(L=>L.role==='name')){ biggest.role='name'; biggest.auto='guess'; }
+  }
   $('f-email').value=autoEmail;
-  $('email-chip').innerHTML=autoEmail?'<span class="auto-chip">✓ พบอัตโนมัติจาก OCR</span>':'';
+  $('email-chip').innerHTML=autoEmail?'<span class="auto-chip">🟢 พบอัตโนมัติจาก OCR</span>':'';
   renderLines();
   $('assign-card').style.display=''; $('save-card').style.display='';
   updatePreview();
   $('assign-card').scrollIntoView({behavior:'smooth',block:'start'});
 }
+
 function renderLines(){
   const tW=$('text-lines'), nW=$('num-lines'); tW.innerHTML=''; nW.innerHTML='';
   lines.forEach(L=>{
     const row=document.createElement('div'); row.className='line-row';
     const span=document.createElement('div');
-    span.className='line-text'+(L.role===''?' dim':''); span.textContent=L.text;
+    span.className='line-text'+(L.role===''?' dim':'')+(L.conf<60?' lowconf':'');
+    span.textContent=L.text;
     span.title='แตะเพื่อแก้ไขข้อความ';
     span.addEventListener('click',()=>{
       const v=prompt('แก้ไขข้อความ (OCR อาจอ่านเพี้ยน):', L.text);
-      if(v!=null&&v.trim()){ L.text=v.trim(); renderLines(); updatePreview(); }
+      if(v!=null&&v.trim()){ L.text=v.trim(); L.conf=100; renderLines(); updatePreview(); }
     });
     const sel=document.createElement('select');
     (L.group==='num'?NUM_ROLES:TEXT_ROLES).forEach(([v,lb])=>{
       const o=document.createElement('option'); o.value=v; o.textContent=lb; sel.appendChild(o);
     });
-    sel.value=L.role; sel.className=L.role?'picked':'';
-    sel.addEventListener('change',()=>{L.role=sel.value; renderLines(); updatePreview();});
+    sel.value=L.role;
+    sel.className = L.auto==='sure'&&L.role?'auto-sure': L.auto==='guess'&&L.role?'auto-guess': L.role?'picked':'';
+    sel.addEventListener('change',()=>{ L.role=sel.value; L.auto=null; renderLines(); updatePreview(); });
     const swap=document.createElement('button');
     swap.className='swap'; swap.textContent='⇄'; swap.title='ย้ายกลุ่ม'; swap.setAttribute('aria-label','ย้ายบรรทัดนี้ไปอีกกลุ่ม');
-    swap.addEventListener('click',()=>{L.group=L.group==='num'?'text':'num'; L.role=''; renderLines(); updatePreview();});
+    swap.addEventListener('click',()=>{ L.group=L.group==='num'?'text':'num'; L.role=''; L.auto=null; renderLines(); updatePreview(); });
     row.append(span, sel, swap);
     (L.group==='num'?nW:tW).appendChild(row);
   });
@@ -537,22 +730,31 @@ function collect(){
   return {
     name:pick('name',' '), position:pick('position',' / '), company:pick('company',' '),
     address:pick('address',' '), email:$('f-email').value.trim(),
-    personalPhone:pick('personalPhone',' / '), companyPhone:pick('companyPhone',' / ')
+    personalPhone:pick('personalPhone',' / '), companyPhone:pick('companyPhone',' / '),
+    website:pick('website',' '), note:$('f-note').value.trim()
   };
 }
 $('f-email').addEventListener('input', updatePreview);
+$('f-note').addEventListener('input', updatePreview);
 function updatePreview(){
   const d=collect();
   const rows=[['ชื่อ',d.name],['ตำแหน่ง',d.position],['บริษัท',d.company],['ที่อยู่',d.address],
-              ['อีเมล',d.email],['เบอร์ส่วนตัว',d.personalPhone],['เบอร์บริษัท',d.companyPhone]];
+              ['อีเมล',d.email],['เบอร์ส่วนตัว',d.personalPhone],['เบอร์บริษัท',d.companyPhone],
+              ['เว็บไซต์',d.website],['หมายเหตุ',d.note]];
   $('preview').innerHTML=rows.map(([k,v])=>
     `<div class="pl"><div class="pk">${k}</div><div class="pv ${v?'':'empty'}">${v?esc(v):'—'}</div></div>`).join('');
 }
 
-/* ================= save / list / export ================= */
+/* ================= save (พร้อมเช็คซ้ำ) ================= */
 $('btn-save').addEventListener('click', async ()=>{
   const d=collect();
   if(!d.name&&!d.company){ setStatus('กรุณาเลือกอย่างน้อย "ชื่อ" หรือ "บริษัท" ก่อนบันทึก', false, true); return; }
+  const np=normPhone(d.personalPhone);
+  const dup=cards.find(c=>
+    (d.email && c.email && c.email.toLowerCase()===d.email.toLowerCase()) ||
+    (np && normPhone(c.personalPhone)===np)
+  );
+  if(dup && !confirm('⚠ อาจซ้ำกับรายการเดิม: "'+(dup.name||dup.company)+'" ('+(dup.email||dup.personalPhone)+')\nบันทึกต่อไหม?')) return;
   d.id=Date.now();
   d.savedAt=new Date().toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'});
   cards.unshift(d); persist(); renderList();
@@ -564,7 +766,6 @@ $('btn-save').addEventListener('click', async ()=>{
     }catch(err){
       resetScan();
       setStatus('⚠ เก็บในเครื่องแล้ว แต่ส่งออนไลน์ไม่สำเร็จ ('+err.message+') — กด 🔄 ที่แท็บรายการเมื่อเน็ตกลับมา', false, true);
-      d._pending=true; persist();
       return;
     }
   }else{
@@ -572,6 +773,8 @@ $('btn-save').addEventListener('click', async ()=>{
   }
   setTimeout(hideStatus,2600);
 });
+
+/* ================= list & export ================= */
 function renderList(filter=''){
   $('count').textContent=cards.length;
   const q=filter.toLowerCase();
@@ -589,7 +792,9 @@ function renderList(filter=''){
         ${c.email?'✉ '+esc(c.email)+'<br>':''}
         ${c.personalPhone?'📱 '+esc(c.personalPhone)+'<br>':''}
         ${c.companyPhone?'☎ '+esc(c.companyPhone)+'<br>':''}
+        ${c.website?'🌐 '+esc(c.website)+'<br>':''}
         ${c.address?'📍 '+esc(c.address)+'<br>':''}
+        ${c.note?'📝 '+esc(c.note)+'<br>':''}
         <span style="font-size:11px">บันทึกเมื่อ ${esc(c.savedAt||'')}</span>
       </div>
       <div class="actions"><button class="del" data-id="${c.id}">ลบรายการ</button></div>
@@ -609,10 +814,11 @@ $('btn-export').addEventListener('click',()=>{
   if(!cards.length){ alert('ยังไม่มีข้อมูลให้ export'); return; }
   const rows=cards.map(c=>({
     'ชื่อ-นามสกุล':c.name,'ตำแหน่ง':c.position,'บริษัท':c.company,'ที่อยู่':c.address,
-    'อีเมล':c.email,'เบอร์ส่วนตัว':c.personalPhone,'เบอร์บริษัท':c.companyPhone,'วันที่บันทึก':c.savedAt
+    'อีเมล':c.email,'เบอร์ส่วนตัว':c.personalPhone,'เบอร์บริษัท':c.companyPhone,
+    'เว็บไซต์':c.website||'','หมายเหตุ':c.note||'','วันที่บันทึก':c.savedAt
   }));
   const ws=XLSX.utils.json_to_sheet(rows);
-  ws['!cols']=[{wch:24},{wch:20},{wch:28},{wch:44},{wch:28},{wch:16},{wch:16},{wch:16}];
+  ws['!cols']=[{wch:24},{wch:20},{wch:28},{wch:44},{wch:28},{wch:16},{wch:18},{wch:24},{wch:24},{wch:16}];
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,ws,'NameCards');
   XLSX.writeFile(wb,'namecards.xlsx');
